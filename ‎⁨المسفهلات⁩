@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>المسفهلات | مشاركة الصور والتحديات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #FFD1DC;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* صفحة الترحيب */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 209, 220, 0.98);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+            transition: all 0.4s ease;
+        }
+
+        .welcome-card {
+            background: linear-gradient(145deg, #FFF9C4 0%, #FFE5B4 100%);
+            border-radius: 64px;
+            max-width: 550px;
+            width: 100%;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            border: 3px solid #E1F5FE;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-card h1 {
+            font-size: 2.5rem;
+            color: #c44569;
+            margin-bottom: 15px;
+        }
+
+        .family-badge {
+            background: #E1F5FE;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #2c7a6e;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #5e3a44;
+            margin: 20px 0;
+            background: rgba(255, 255, 245, 0.7);
+            padding: 20px;
+            border-radius: 48px;
+        }
+
+        .info-list {
+            text-align: right;
+            margin: 20px 0;
+            background: #FFF9F0;
+            padding: 20px 25px;
+            border-radius: 48px;
+        }
+
+        .info-list li {
+            margin: 12px 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: #6d4c5c;
+        }
+
+        .start-btn {
+            background-color: #c44569;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 0 #8b2c4a;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #8b2c4a;
+        }
+
+        /* البطاقات الرئيسية */
+        .card {
+            background-color: #FFF9C4;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(225, 245, 254, 0.7);
+        }
+
+        .challenge-area {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFE5B4 100%);
+            border-radius: 48px;
+            margin-bottom: 32px;
+            border-right: 6px solid #E1F5FE;
+            border-bottom: 3px solid #E1F5FE;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .challenge-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #c44569;
+            background: rgba(255,255,240,0.7);
+            padding: 8px 18px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .timer-box {
+            background-color: #E1F5FE;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.6rem;
+            font-family: monospace;
+            color: #006064;
+            box-shadow: 0 6px 0 #b0bec5;
+        }
+
+        .upload-section {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .upload-btn, .caption-btn {
+            background-color: #c44569;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 0 #8b2c4a;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .caption-btn {
+            background-color: #5c9e7e;
+            box-shadow: 0 5px 0 #3e6b54;
+        }
+
+        .upload-btn:active, .caption-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #8b2c4a;
+        }
+
+        .caption-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #FFF9C4;
+            border-radius: 48px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-content textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 28px;
+            border: 2px solid #E1F5FE;
+            font-size: 1rem;
+            margin: 20px 0;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .modal-buttons {
+            display: flex;
+	            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-buttons button {
+            padding: 10px 25px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 30px 0;
+        }
+
+        .post-card {
+            background: #FFF9F5;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #ffe2e8;
+            position: relative;
+        }
+
+        .post-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            background: #fce4ec;
+            display: block;
+            border-bottom: 3px solid #FFD1DC;
+        }
+
+        .post-caption {
+            padding: 12px 16px;
+            background: #fff5f0;
+            font-size: 0.95rem;
+            color: #6d4c5c;
+            border-bottom: 1px solid #ffe0e7;
+            word-break: break-word;
+        }
+
+        .post-info {
+            padding: 12px 16px 16px;
+        }
+
+        .rating-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .hearts-container {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            direction: ltr;
+        }
+
+        .heart-icon {
+            font-size: 26px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            color: #ddd;
+        }
+
+        .heart-icon.active {
+            color: #ff4d6d;
+        }
+
+        .heart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .like-count {
+            font-weight: bold;
+            background: #FFD1DC;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .delete-btn {
+            background: #ffb3b3;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #a13e3e;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #ff8a8a;
+            color: white;
+        }
+
+        .hall-of-fame {
+            background: #E1F5FE;
+            border-radius: 48px;
+            padding: 20px 28px;
+            margin: 20px 0 20px;
+            border: 2px solid #fff6c9;
+        }
+
+        .winner-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #FFF9C4;
+            border-radius: 48px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .winner-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 25px;
+            object-fit: cover;
+            border: 3px solid #ffb7c5;
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 50px;
+            background: #FFF9C4;
+            border-radius: 48px;
+            color: #c06c84;
+            font-weight: bold;
+        }
+
+        .alert-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            background: #c44569e6;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 60px;
+            text-align: center;
+            z-index: 1000;
+            font-weight: bold;
+            backdrop-filter: blur(6px);
+        }
+
+        .closed-message {
+            text-align: center;
+            background: #fff0f3;
+            padding: 40px;
+            border-radius: 48px;
+            margin: 30px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #a56b7c;
+        }
+
+        @media (max-width: 680px) {
+            .challenge-title { font-size: 1.2rem; }
+            .timer-box { font-size: 1rem; padding: 6px 12px; }
+            .upload-btn, .caption-btn { padding: 10px 18px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="appContainer"></div>
+
+<script>
+    const CHALLENGES_LIST = [
+        "أفضل صورة اليوم",
+        "أكثر صورة تضحك",
+        "أروق تصوير",
+        "أحلى سيلفي عفوية",
+        "أجمل لحظة صدفة",
+        "أطيب ذكرى"
+    ];
+    
+    const MAX_HEARTS = 6;
+    const WORK_START_HOUR = 6;
+    const WORK_END_HOUR = 12;
+    const CHALLENGE_DURATION_MS = 60 * 60 * 1000;
+    
+    let posts = [];
+    let currentChallengeIndex = 0;
+    let challengeStartTime = Date.now();
+    let lastWinner = null;
+    let isSiteOpen = true;
+    let hasStarted = false;
+    let pendingImageData = null;  // لتخزين الصورة مؤقتاً قبل إضافة النص
+    
+    let appContainer;
+    let challengeNameSpan, countdownSpan, fileInput, uploadBtn;
+    
+    // دوال الوقت
+    function isWithinWorkingHours() {
+        const now = new Date();
+        const currentHour = now.getHours();
+        return currentHour >= WORK_START_HOUR && currentHour < WORK_END_HOUR;
+    }
+    
+    function getCurrentWorkingStatus() {
+        const now = new Date();
+        const currentHour = now.getHours();
+        if (currentHour < WORK_START_HOUR) {
+            return { open: false, message: `⏰ الموقع يبدأ العمل الساعة ${WORK_START_HOUR}:00 صباحاً ⏰` };
+        } else if (currentHour >= WORK_END_HOUR) {
+            return { open: false, message: `🌙 انتهى وقت العمل لهذا اليوم 🌙\nنرحب بكِ غداً من الساعة ${WORK_START_HOUR}:00 صباحاً حتى ${WORK_END_HOUR}:00 ظهراً` };
+        } else {
+            return { open: true, message: '' };
+        }
+    }
+    
+    function updateChallengeByTimestamp() {
+        const now = Date.now();
+        const cycles = Math.floor(now / CHALLENGE_DURATION_MS);
+        const newIndex = cycles % CHALLENGES_LIST.length;
+        const currentCycleStart = cycles * CHALLENGE_DURATION_MS;
+        
+        if (currentChallengeIndex !== newIndex && isSiteOpen && hasStarted) {
+            if (posts.length > 0) {
+                declareWinnerForPreviousChallenge(currentChallengeIndex, challengeStartTime);
+            }
+            currentChallengeIndex = newIndex;
+            challengeStartTime = currentCycleStart;
+        } else if (!isSiteOpen || !hasStarted) {
+            return;
+        } else {
+            if (challengeStartTime !== currentCycleStart && Math.abs(challengeStartTime - currentCycleStart) > 60000) {
+                if (posts.length > 0) declareWinnerForPreviousChallenge(currentChallengeIndex, challengeStartTime);
+                challengeStartTime = currentCycleStart;
+            }
+        }
+        
+        if (isSiteOpen && hasStarted && challengeNameSpan) {
+            challengeNameSpan.innerText = CHALLENGES_LIST[currentChallengeIndex];
+            updateCountdownTimer();
+        }
+    }
+    
+    function updateCountdownTimer() {
+        if (!isSiteOpen || !hasStarted || !countdownSpan) return;
+        const now = Date.now();
+        const nextCycleEnd = (Math.floor(now / CHALLENGE_DURATION_MS) + 1) * CHALLENGE_DURATION_MS;
+        const remainingMs = nextCycleEnd - now;
+        if (remainingMs <= 0) {
+            updateChallengeByTimestamp();
+            return;
+        }
+        const minutes = Math.floor(remainingMs / 60000);
+        const seconds = Math.floor((remainingMs % 60000) / 1000);
+        countdownSpan.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+    
+    function declareWinnerForPreviousChallenge(challengeIndex, startTimeCycle) {
+        const cycleEnd = startTimeCycle + CHALLENGE_DURATION_MS;
+        const postsInCycle = posts.filter(post => post.timestamp >= startTimeCycle && post.timestamp < cycleEnd);
+        
+        if (postsInCycle.length === 0) {
+            lastWinner = null;
+            renderWinnerBoard();
+            return;
+        }
+        
+        let maxHearts = -1;
+        let winnerPost = null;
+        for (let post of postsInCycle) {
+            if (post.hearts > maxHearts) {
+                maxHearts = post.hearts;
+                winnerPost = post;
+            }
+        }
+        
+        if (winnerPost) {
+            lastWinner = { ...winnerPost };
+        } else {
+            lastWinner = null;
+        }
+        renderWinnerBoard();
+    }
+    
+    function renderWinnerBoard() {
+        const winnerBox = document.getElementById("winnerBox");
+        if (!winnerBox) return;
+        
+        if (!lastWinner) {
+            winnerBox.innerHTML = `<div class="winner-card"><div class="winner-details">✨ لا توجد صورة فائزة بعد ✨ <br> كوني أول من تفوز!</div></div>`;
+            return;
+        }
+        winnerBox.innerHTML = `
+            <div class="winner-card">
+                <img class="winner-img" src="${lastWinner.imageData}" alt="الصورة الفائزة">
+                <div class="winner-details">
+                    <strong style="color:#b3415c;">🏆 الفائزة بالتحدي السابق 🏆</strong><br>
+                    <span style="background:#ffecb3; padding:2px 12px; border-radius:40px;">💖 ${lastWinner.hearts} قلبًا</span>
+                    ${lastWinner.caption ? `<p style="font-size:0.8rem; margin-top:5px;">📝 ${lastWinner.caption}</p>` : ''}
+                </div>
+            </div>
+        `;
+    }
+    
+    // إضافة صورة مع نص
+    function addNewPost(imageDataUrl, caption = "") {
+        if (!isSiteOpen) {
+            showAlert("⏰ الموقع متاح فقط من الساعة 6 صباحاً حتى 12 ظهراً ⏰");
+            return false;
+        }
+        const nowTime = Date.now();
+        const newId = Date.now() + Math.random() * 10000;
+        const newPost = {
+            id: newId,
+            imageData: imageDataUrl,
+            hearts: 0,
+            timestamp: nowTime,
+            challengeAtUpload: currentChallengeIndex,
+            caption: caption.trim() || ""
+        };
+        posts.push(newPost);
+        savePostsToLocal();
+        renderGallery();
+        showAlert("🎉 تم رفع الصورة بنجاح! 🎉\n💖 يمكنك إضافة قلوب حتى 6 لكل صورة 💖");
+        return true;
+    }
+    
+    // حذف صورة
+    function deletePost(postId) {
+        if (confirm("هل تريدين حذف هذه الصورة؟")) {
+            posts = posts.filter(p => p.id != postId);
+            savePostsToLocal();
+            renderGallery();
+            showAlert("🗑️ تم حذف الصورة بنجاح");
+        }
+    }
+    
+    function addHeart(postId) {
+        if (!isSiteOpen) {
+            showAlert("⏰ الموقع متاح فقط من الساعة 6 صباحاً حتى 12 ظهراً ⏰");
+            return false;
+        }
+        const post = posts.find(p => p.id == postId);
+        if (post) {
+            if (post.hearts >= MAX_HEARTS) {
+                showAlert(`❤️ وصلت الصورة لأقصى عدد قلوب (${MAX_HEARTS}) ❤️`);
+                return false;
+            }
+            post.hearts += 1;
+            savePostsToLocal();
+            renderGallery();
+            showAlert(`💗 أضفتِ قلبًا! (${post.hearts}/${MAX_HEARTS}) 💗`);
+            return true;
+        }
+        return false;
+    }
+    
+    function renderGallery() {
+        const galleryContainer = document.getElementById("galleryContainer");
+        if (!galleryContainer) return;
+        
+        if (!posts.length) {
+            galleryContainer.innerHTML = `<div class="empty-gallery">✨ لا توجد صور بعد ✨ <br> اضغطي على زر "شاركي صورة" وشاركينا إبداعك!</div>`;
+            return;
+        }
+        
+        const sortedPosts = [...posts].sort((a, b) => b.timestamp - a.timestamp);
+        galleryContainer.innerHTML = sortedPosts.map(post => `
+            <div class="post-card" data-id="${post.id}">
+                <img class="post-img" src="${post.imageData}" alt="صورة مشاركة">
+                ${post.caption ? `<div class="post-caption">📝 ${escapeHtml(post.caption)}</div>` : ''}
+                <div class="post-info">
+                    <div class="rating-area">
+                        <div class="hearts-container" data-id="${post.id}">
+                            ${generateHeartsHTML(post.hearts, post.id)}
+                        </div>
+                        <div class="like-count">💖 ${post.hearts}/${MAX_HEARTS}</div>
+                        <button class="delete-btn" onclick="deletePost(${post.id})">🗑️ حذف</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.heart-icon').forEach(heart => {
+            heart.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const postId = parseFloat(heart.getAttribute('data-post-id'));
+                addHeart(postId);
+            });
+        });
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    function generateHeartsHTML(currentHearts, postId) {
+        let html = '';
+        for (let i = 0; i < MAX_HEARTS; i++) {
+            const isActive = i < currentHearts;
+            html += `<span class="heart-icon ${isActive ? 'active' : ''}" data-post-id="${postId}">${isActive ? '❤️' : '🤍'}</span>`;
+        }
+        return html;
+    }
+    
+    let alertTimeout = null;
+    function showAlert(message) {
+        const existingAlert = document.querySelector('.alert-toast');
+        if (existingAlert) existingAlert.remove();
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert-toast';
+        alertDiv.innerText = message;
+        document.body.appendChild(alertDiv);
+        if (alertTimeout) clearTimeout(alertTimeout);
+        alertTimeout = setTimeout(() => {
+            if (alertDiv) alertDiv.remove();
+        }, 2500);
+    }
+    
+    function savePostsToLocal() {
+        localStorage.setItem('masfehlat_posts', JSON.stringify(posts));
+        if (lastWinner) {
+            localStorage.setItem('masfehlat_lastWinner', JSON.stringify(lastWinner));
+        } else {
+            localStorage.removeItem('masfehlat_lastWinner');
+        }
+        localStorage.setItem('masfehlat_lastChallengeIndex', currentChallengeIndex);
+        localStorage.setItem('masfehlat_challengeStart', challengeStartTime);
+    }
+    
+    function loadFromLocal() {
+        const storedPosts = localStorage.getItem('masfehlat_posts');
+        if (storedPosts) {
+            posts = JSON.parse(storedPosts);
+            posts = posts.filter(p => p.imageData).map(p => {
+                if (p.hearts === undefined) p.hearts = 0;
+                if (!p.timestamp) p.timestamp = Date.now() - 10000;
+                if (p.caption === undefined) p.caption = "";
+                return p;
+            });
+        } else {
+            posts = [];
+        }
+        
+        const storedWinner = localStorage.getItem('masfehlat_lastWinner');
+        if (storedWinner) {
+            lastWinner = JSON.parse(storedWinner);
+        } else {
+            lastWinner = null;
+        }
+        
+        const storedIdx = localStorage.getItem('masfehlat_lastChallengeIndex');
+        if (storedIdx !== null) currentChallengeIndex = parseInt(storedIdx);
+        
+        const storedStart = localStorage.getItem('masfehlat_challengeStart');
+        if (storedStart !== null) challengeStartTime = parseInt(storedStart);
+        else challengeStartTime = Date.now();
+        
+        const nowReal = Date.now();
+        const realCycles = Math.floor(nowReal / CHALLENGE_DURATION_MS);
+        const correctIndex = realCycles % CHALLENGES_LIST.length;
+        const correctStart = realCycles * CHALLENGE_DURATION_MS;
+        
+        if (currentChallengeIndex !== correctIndex || Math.abs(challengeStartTime - correctStart) > 5000) {
+            if (posts.length > 0 && challengeStartTime) {
+                declareWinnerForPreviousChallenge(currentChallengeIndex, challengeStartTime);
+            }
+            currentChallengeIndex = correctIndex;
+            challengeStartTime = correctStart;
+        }
+    }
+    
+    // نافذة إضافة نص للصورة
+    function showCaptionModal(imageData) {
+        const modal = document.createElement('div');
+        modal.className = 'caption-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <h3 style="color:#c44569;">📝 أضيفي تعليقاً لصورتك</h3>
+                <textarea id="captionInput" rows="3" placeholder="اكتبي هنا كلامك... (اختياري)"></textarea>
+                <div class="modal-buttons">
+                    <button id="saveCaptionBtn" style="background:#c44569; color:white;">✅ حفظ ونشر</button>
+                    <button id="skipCaptionBtn" style="background:#ccc;">تخطي</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        
+        const saveBtn = document.getElementById('saveCaptionBtn');
+        const skipBtn = document.getElementById('skipCaptionBtn');
+        const textarea = document.getElementById('captionInput');
+        
+        saveBtn.onclick = () => {
+            addNewPost(imageData, textarea.value);
+            modal.remove();
+        };
+        skipBtn.onclick = () => {
+            addNewPost(imageData, "");
+            modal.remove();
+        };
+    }
+    
+    function triggerUpload() {
+        if (!isSiteOpen) {
+            showAlert("⏰ الموقع متاح فقط من الساعة 6 صباحاً حتى 12 ظهراً ⏰");
+            return;
+        }
+        fileInput.click();
+    }
+    
+    function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            showAlert("❌ الرجاء اختيار صورة فقط ❌");
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+                const maxSize = 800;
+                if (width > maxSize || height > maxSize) {
+                    if (width > height) {
+                        height = (height * maxSize) / width;
+                        width = maxSize;
+                    } else {
+                        width = (width * maxSize) / height;
+                        height = maxSize;
+                    }
+                }
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                showCaptionModal(compressedDataUrl);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = '';
+    }
+    
+    // صفحة الترحيب
+    function showWelcomeScreen() {
+        const welcomeDiv = document.createElement('div');
+        welcomeDiv.className = 'welcome-screen';
+        welcomeDiv.id = 'welcomeScreen';
+        welcomeDiv.innerHTML = `
+            <div class="welcome-card">
+                <h1>🌸 المسفهلات 🌸</h1>
+                <div class="family-badge">👭 بنات خالة 👭</div>
+                <div class="description">💖 مرحباً بكم في موقعنا الخاص 💖<br>مكان تجمعنا لمشاركة أجمل الصور والتحديات اليومية بيننا يا بنات الخالة!</div>
+                <div class="info-list">
+                    <li>📸 <strong>شاركي صوركِ</strong> مع الصديقات</li>
+                    <li>⭐ <strong>التحديات</strong> تتغير كل ساعة من 6ص إلى 12م</li>
+                    <li>❤️ <strong>التقييم بالقلوب</strong> بحد أقصى 6 قلوب لكل صورة</li>
+                    <li>🏆 <strong>لوحة الشرف</strong> تعرض الفائزة في التحدي السابق</li>
+                    <li>🗑️ <strong>زر حذف</strong> لإزالة الصور إذا رفعتيها بالغلط</li>
+                    <li>📝 <strong>أضيفي نص</strong> لصورتك قبل النشر</li>
+                </div>
+                <button class="start-btn" id="startBtn">✨ ابدّي وشاركي صورتك ✨</button>
+            </div>
+        `;
+        document.body.appendChild(welcomeDiv);
+        
+        document.getElementById('startBtn').addEventListener('click', () => {
+            welcomeDiv.style.opacity = '0';
+            setTimeout(() => {
+                welcomeDiv.remove();
+                hasStarted = true;
+                loadMainSite();
+            }, 400);
+        });
+    }
+    
+    function loadMainSite() {
+        const status = getCurrentWorkingStatus();
+        isSiteOpen = status.open;
+        
+        if (!isSiteOpen) {
+            renderClosedSite(status.message);
+        } else {
+            renderOpenSite();
+        }
+    }
+    
+    function renderClosedSite(message) {
+        appContainer.innerHTML = `
+            <div class="closed-message">
+                <h2>🌸 مرحباً بك في موقع المسفهلات 🌸</h2>
+                <p>${message}</p>
+                <div style="margin-top: 30px;">
+                    <div style="background: #FFF9C4; border-radius: 32px; padding: 20px; display: inline-block;">
+                        🕰️ أوقات العمل: ${WORK_START_HOUR}:00 صباحاً - ${WORK_END_HOUR}:00 ظهراً 🕰️
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    function renderOpenSite() {
+        appContainer.innerHTML = `
+            <div class="card challenge-area">
+                <div class="challenge-header">
+                    <div class="challenge-title" id="challengeName">${CHALLENGES_LIST[currentChallengeIndex]}</div>
+                    <div class="timer-box">
+                        <span class="timer-label">⏳ باقي على التحدي</span>
+                        <span id="countdownTimer">00:00</span>
+                    </div>
+                </div>
+                <p style="color:#ad5a6e; font-weight: 500; margin-top: 8px;">✨ شاركينا صورك وفوزي بلوحة الشرف ✨</p>
+            </div>
+
+            <div class="upload-section">
+                <button class="upload-btn" id="uploadImageBtn">📸 + شاركي صورة</button>
+                <input type="file" id="imageFileInput" accept="image/*" style="display: none;">
+            </div>
+
+            <div id="galleryContainer" class="gallery-grid"></div>
+
+            <div class="hall-of-fame">
+                <h3 style="color:#b3415c; display: flex; align-items: center; gap: 12px;">🏆 لوحة الشرف 🏆 <span style="font-size: 0.9rem;">(الفائزة في التحدي الماضي)</span></h3>
+                <div id="winnerBox"></div>
+            </div>
+            <footer>💖 المسفهلات | شاركي لحظاتك الجميلة | الحد الأقصى ${MAX_HEARTS} قلوب لكل صورة 💖</footer>
+        `;
+        
+        challengeNameSpan = document.getElementById("challengeName");
+        countdownSpan = document.getElementById("countdownTimer");
+        fileInput = document.getElementById("imageFileInput");
+        uploadBtn = document.getElementById("uploadImageBtn");
+        
+        uploadBtn.addEventListener('click', triggerUpload);
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        renderGallery();
+        renderWinnerBoard();
+        updateChallengeByTimestamp();
+        
+        setInterval(() => {
+            if (isSiteOpen && hasStarted) {
+                updateCountdownTimer();
+                updateChallengeByTimestamp();
+            }
+        }, 1000);
+        
+        setInterval(() => {
+            if (isSiteOpen && hasStarted) savePostsToLocal();
+        }, 30000);
+    }
+    
+    function updateSiteStatus() {
+        if (!hasStarted) return;
+        const status = getCurrentWorkingStatus();
+        const newOpenStatus = status.open;
+        
+        if (newOpenStatus !== isSiteOpen) {
+            isSiteOpen = newOpenStatus;
+            if (isSiteOpen) {
+                loadFromLocal();
+                renderOpenSite();
+            } else {
+                renderClosedSite(status.message);
+            }
+        }
+    }
+    
+    // ربط دالة الحذف عالمياً
+    window.deletePost = deletePost;
+    
+    // بدء التشغيل
+    appContainer = document.getElementById("appContainer");
+    loadFromLocal();
+    showWelcomeScreen();
+    
+    setInterval(() => {
+        updateSiteStatus();
+    }, 60000);
+</script>
+</body>
+</html>
